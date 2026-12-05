@@ -32,6 +32,7 @@ export const metadata = {
     'software studio Chennai',
     'web application development',
     'SaaS development India',
+    'mobile app development Chennai',
     'product design',
     'Next.js developer',
     'Cogniheim',

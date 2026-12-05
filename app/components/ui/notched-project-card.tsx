@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
 import { StatusBadge } from './status-badge.jsx';
+import { StoreLinks } from './store-links.jsx';
 
 export type ProjectStatus = 'Live' | 'Prototype' | 'In development' | 'Planning';
 
@@ -17,6 +18,8 @@ export type Project = {
   /** Parent-brand line for Cogniheim's own products, e.g. "by Cogniheim". */
   brand?: string;
   href?: string;
+  /** Store or download links for apps. */
+  links?: { platform: string; label: string; href: string }[];
 };
 
 // Concave fillers either side of the notch, painted in the surface colour
@@ -60,7 +63,7 @@ export function NotchedProjectCard({
   onOpen: () => void;
   className?: string;
 }) {
-  const { name, image, summary, category, stack, status, brand, href } = project;
+  const { name, image, summary, category, stack, status, brand, href, links } = project;
   const host = href ? new URL(href).host : null;
 
   return (
@@ -139,6 +142,8 @@ export function NotchedProjectCard({
             )}
           </p>
         )}
+
+        <StoreLinks links={links} name={name} className="mt-4" />
       </div>
     </article>
   );

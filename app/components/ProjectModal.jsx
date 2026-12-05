@@ -2,10 +2,12 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import gsap from 'gsap';
 import { Button } from './ui/button.jsx';
 import { StatusBadge } from './ui/status-badge.jsx';
+import { StoreLinks } from './ui/store-links.jsx';
 import { ProjectCoverPlaceholder } from './ui/notched-project-card';
 import { STATUS_NOTE } from '../lib/site.js';
 
@@ -76,7 +78,7 @@ export default function ProjectModal({ project, position, onClose, onStep }) {
 
   if (!project) return null;
 
-  const { name, slug, image, description, stack, highlight, href, status, brand, category } = project;
+  const { name, slug, image, description, stack, highlight, href, status, brand, category, links } = project;
   const many = position && position[1] > 1;
 
   return (
@@ -165,6 +167,8 @@ export default function ProjectModal({ project, position, onClose, onStep }) {
               </dd>
             </dl>
 
+            <StoreLinks links={links} name={name} className="mt-6" />
+
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
               {href ? (
                 <Button as="a" href={href} target="_blank" rel="noopener">
@@ -175,6 +179,13 @@ export default function ProjectModal({ project, position, onClose, onStep }) {
               ) : (
                 <p className="text-sm font-medium text-ink">No public link yet.</p>
               )}
+              <Link
+                href={`/products/${slug}`}
+                onClick={onClose}
+                className="text-sm font-medium text-accent-hover underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+              >
+                Full page
+              </Link>
               <a
                 href="/contact"
                 className="text-sm font-medium text-accent-hover underline decoration-accent/40 underline-offset-4 hover:decoration-accent"

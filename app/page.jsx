@@ -218,7 +218,7 @@ export const LABS = {
   title: "Our own products and experiments.",
 
   description:
-    "Labs is where we try new tools and ideas before they reach client work. Some end in a weekend. Some become products, like GROS and ClearBiz.",
+    "Labs is where we try new tools and ideas before they reach client work. Some end in a weekend. Some become products, like ClearBiz and Safar.",
 
   action: {
     label: "See what we're building",
@@ -237,7 +237,7 @@ export const ABOUT = {
   title: "The person who understands your problem is the one writing the code.",
 
   paragraphs: [
-    "Cogniheim is an early-stage, bootstrapped software venture in Chennai, India, started by Mohamed Sameer S. He has shipped a client site, CinemaFocus, and a student tool, Record Lab, and is building GROS and ClearBiz.",
+    "Cogniheim is an early-stage, bootstrapped software venture in Chennai, India, started by Mohamed Sameer S. He has shipped a client site, CinemaFocus, and Cogniheim's own Record Lab, ClearBiz and Safar, and is building CloudBase.",
 
     "That is the whole model: fewer layers between the problem and the code.",
 

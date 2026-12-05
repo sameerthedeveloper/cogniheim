@@ -12,7 +12,7 @@ import { faGithub, faInstagram, faLinkedinIn } from '@fortawesome/free-brands-sv
 export const SITE_URL = 'https://cogniheim.com';
 
 /** Bump when page content changes materially; feeds sitemap lastModified and JSON-LD dateModified. */
-export const LAST_UPDATED = '2026-11-08';
+export const LAST_UPDATED = '2026-12-05';
 
 /** Services offered, as structured data (Organization.makesOffer). Mirrors the home page. */
 export const SERVICES_SEO = [
@@ -34,6 +34,8 @@ export const KNOWS_ABOUT = [
   'Rust',
   'Next.js',
   'React',
+  'React Native',
+  'Mobile app development',
   'Node.js',
   'PostgreSQL',
   'MongoDB',
@@ -103,8 +105,9 @@ export const PAGES = [
  * Per-page metadata. A child `openGraph` replaces the layout's wholesale in
  * Next, so the shared fields are repeated here on purpose.
  */
-export function pageMetadata({ title, description, path }) {
+export function pageMetadata({ title, description, path, image }) {
   const url = `${SITE_URL}${path}`;
+  const images = [image ?? { url: '/opengraph-image', width: 1200, height: 630, alt: `${BRAND.name}: ${BRAND.tagline}` }];
   return {
     title,
     description,
@@ -116,11 +119,13 @@ export function pageMetadata({ title, description, path }) {
       siteName: BRAND.name,
       title: `${title} | ${BRAND.name}`,
       description,
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title: `${title} | ${BRAND.name}`,
       description,
+      images,
     },
   };
 }
@@ -237,6 +242,7 @@ export const WORK = [
   {
     name: 'CinemaFocus',
     slug: 'cinemafocus',
+    seoTitle: 'CinemaFocus: premium audio brand website',
     href: 'https://cinemafocus.in',
     image: '/projects/cinemafocus-showroom.webp',
     summary:
@@ -250,9 +256,55 @@ export const WORK = [
     status: 'Live',
     featured: true,
   },
+  {
+    name: 'Safar',
+    slug: 'safar',
+    seoTitle: 'Safar: Du\'a for travelling app',
+    brand: 'by Cogniheim',
+    href: 'https://safar.cogniheim.com',
+    links: [
+      { platform: 'ios', label: 'App Store', href: 'https://apps.apple.com/in/app/id6820334096' },
+      {
+        platform: 'android',
+        label: 'Android APK',
+        href: 'https://github.com/sameerthedeveloper/safar-releases/releases/latest/download/Safar.apk',
+      },
+    ],
+    // Composed from real captures of the app's Vehicles, Home and Du'a screens.
+    image: '/projects/safar-app.webp',
+    summary: "A mobile app that plays the Du'a for travelling through your car's audio when your phone connects.",
+    category: 'Mobile App / Lifestyle',
+    kind: 'mobile',
+    appCategory: 'LifestyleApplication',
+    os: 'iOS, Android',
+    stack: ['React Native', 'Expo', 'TypeScript', 'Swift', 'Kotlin', 'Firebase', 'NativeWind'],
+    description:
+      "Safar helps you begin every journey with the remembrance of Allah. It plays the Du'a for travelling through your car's own audio when your phone connects, with no extra hardware or wiring. Add your vehicles, choose which ones play it, pick a recitation (the short or full du'a in a Tamil accent, Arabic, or your own upload) and set a short delay. On iPhone, automatic playback runs through a Shortcuts automation that the app guides you through. Safar is free to download from the App Store, playing audio needs Safar Plus, and an Android build can be downloaded as an APK.",
+    highlight: 'Live on the App Store',
+    faqs: [
+      {
+        question: 'Which phones does Safar work on?',
+        answer: 'iPhone, through the App Store (iOS 17 or later), and Android, as a downloadable APK.',
+      },
+      {
+        question: 'Do I need extra hardware in my car?',
+        answer: "No. Safar plays the Du'a through the audio connection your car already has. No wiring or vehicle changes are needed.",
+      },
+      {
+        question: 'Is Safar free?',
+        answer: 'The app is free to download from the App Store. Playing audio needs Safar Plus, an in-app purchase.',
+      },
+      {
+        question: 'How does automatic playback work on iPhone?',
+        answer: "Safar guides you through a one-time Shortcuts automation for your car's Bluetooth. When the car connects, the automation plays the Du'a.",
+      },
+    ],
+    status: 'Live',
+  },
     {
     name: 'Record Lab',
     slug: 'record-lab',
+    seoTitle: 'Record Lab: lab record builder for students',
     brand: 'by Cogniheim',
     href: 'https://record-lab.vercel.app',
     image: '/projects/recordlab-editor.webp',
@@ -269,6 +321,7 @@ export const WORK = [
   {
     name: 'GROS',
     slug: 'gros',
+    seoTitle: 'GROS: growth workspace for local businesses',
     brand: 'by Cogniheim',
     // Real capture of the interactive prototype's Command view (demo data).
     image: '/projects/gros.webp',
@@ -285,6 +338,7 @@ export const WORK = [
   {
     name: 'ClearBiz',
     slug: 'clearbiz',
+    seoTitle: 'ClearBiz: business management app',
     brand: 'by Cogniheim',
     href: 'https://clearbiz.cogniheim.com',
     // Real dashboard capture; payment amounts masked.
@@ -302,6 +356,7 @@ export const WORK = [
   {
     name: 'CloudBase',
     slug: 'cloudbase',
+    seoTitle: 'CloudBase: read-only AWS explorer',
     brand: 'by Cogniheim',
     // Real capture of the Projects screen; AWS account IDs masked.
     image: '/projects/cloudbase-explorer.webp',
@@ -328,9 +383,22 @@ export function projectNode(p) {
     description: `${p.summary} Status: ${p.status}.`,
     image: `${SITE_URL}${p.image}`,
     creator: { '@id': `${SITE_URL}/#organization` },
-    ...(p.href ? { url: p.href } : {}),
+    mainEntityOfPage: `${SITE_URL}/products/${p.slug}`,
+    url: p.href ?? `${SITE_URL}/products/${p.slug}`,
   };
   if (p.kind === 'site') return { '@type': 'CreativeWork', ...base };
+  if (p.kind === 'mobile') {
+    return {
+      '@type': 'MobileApplication',
+      ...base,
+      applicationCategory: p.appCategory,
+      operatingSystem: p.os,
+      installUrl: p.links?.find((l) => l.platform === 'ios')?.href,
+      downloadUrl: p.links?.find((l) => l.platform === 'android')?.href,
+      ...(p.stack?.length ? { keywords: p.stack.join(', ') } : {}),
+      author: { '@id': `${SITE_URL}/#organization` },
+    };
+  }
   return {
     '@type': 'WebApplication',
     ...base,
@@ -369,7 +437,7 @@ export const FAQ_ITEMS = [
   {
     question: 'What has Cogniheim built?',
     answer:
-      'CinemaFocus (a client site for a home-cinema and hi-fi audio brand), Record Lab (a lab-record builder for engineering students) and ClearBiz (a business management app) are live. CloudBase, a read-only AWS explorer, is in development, and GROS, a growth workspace for local businesses, is in planning.',
+      'CinemaFocus (a client site for a home-cinema and hi-fi audio brand), Record Lab (a lab-record builder for engineering students), ClearBiz (a business management app) and Safar (a mobile app that plays the Du\'a for travelling in your car) are live. CloudBase, a read-only AWS explorer, is in development, and GROS, a growth workspace for local businesses, is in planning.',
   },
   {
     question: 'How is Cogniheim different from a typical agency?',
@@ -384,7 +452,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Which technologies does Cogniheim use?',
     answer:
-      'Languages: JavaScript, TypeScript, Python, Java, C, C++ and Rust. Front end: React, Next.js, Vite and Tailwind CSS. Back end and data: Node.js, Express, PostgreSQL, MongoDB, Supabase and Firebase, on AWS. We choose the stack that fits the product.',
+      'Languages: JavaScript, TypeScript, Python, Java, C, C++ and Rust. Front end: React, Next.js, Vite and Tailwind CSS. Mobile: React Native and Expo, with Swift and Kotlin. Back end and data: Node.js, Express, PostgreSQL, MongoDB, Supabase and Firebase, on AWS. We choose the stack that fits the product.',
   },
   {
     question: "What's the typical project timeline?",
@@ -410,3 +478,23 @@ export const FAQ_ITEMS = [
     answer: 'Email us or use the form below. The first step is a conversation, not a contract.',
   },
 ];
+
+export const projectPath = (p) => `/products/${p.slug}`;
+
+/** Visible questions and answers for a project page. Built from its own data, so nothing is claimed twice. */
+export function projectFaqs(p) {
+  const where = p.href ? `It is available at ${p.href.replace('https://', '')}.` : 'There is no public link yet.';
+  return [
+    { question: `What is ${p.name}?`, answer: p.summary },
+    { question: `Can I use ${p.name} today?`, answer: `Status: ${p.status}. ${STATUS_NOTE[p.status]} ${where}` },
+    ...(p.faqs ?? []),
+    ...(p.stack?.length ? [{ question: `What is ${p.name} built with?`, answer: `${p.stack.join(', ')}.` }] : []),
+    {
+      question: `Who makes ${p.name}?`,
+      answer:
+        p.kind === 'site'
+          ? `${BRAND.name} built ${p.name} as client work. ${BRAND.name} is a founder-led software studio in ${BRAND.location}.`
+          : `${p.name} is a product by ${BRAND.name}, a founder-led software studio in ${BRAND.location}.`,
+    },
+  ];
+}

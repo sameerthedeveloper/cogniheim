@@ -53,7 +53,7 @@ const FACTS = [
 
 const FOCUS = [
   ['Software development', 'Custom software and modern web applications, from first prototype to production.'],
-  ['SaaS products', "Cogniheim's own products, currently Record Lab, ClearBiz and GROS, plus the infrastructure SaaS needs."],
+  ['SaaS products', "Cogniheim's own products, currently Safar, Record Lab, ClearBiz, CloudBase and GROS, plus the infrastructure SaaS needs."],
   ['Business software', 'Practical tools that replace scattered spreadsheets and manual workflows.'],
   ['AI-powered features', 'Useful, grounded AI capabilities inside products — only where they solve a real problem.'],
 ];

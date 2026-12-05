@@ -4,10 +4,11 @@ import { ArrowUpRight } from 'lucide-react';
 import PageShell from '../components/PageShell';
 import PageHero from '../components/PageHero';
 import { StatusBadge } from '../components/ui/status-badge';
-import { FOUNDER_NODE, ORGANIZATION_NODE, WEBSITE_NODE, SITE_URL, STATUS_NOTE, WORK, breadcrumbNode, pageMetadata, projectNode } from '../lib/site.js';
+import { StoreLinks } from '../components/ui/store-links';
+import { FOUNDER_NODE, ORGANIZATION_NODE, WEBSITE_NODE, SITE_URL, STATUS_NOTE, WORK, breadcrumbNode, pageMetadata, projectNode, projectPath } from '../lib/site.js';
 
 const description =
-  "Cogniheim's products and projects with honest status: CinemaFocus, Record Lab and ClearBiz are live, CloudBase is in development and GROS is in planning.";
+  "Cogniheim's products and projects with honest status: CinemaFocus, Record Lab, ClearBiz and Safar are live, CloudBase is in development, GROS is in planning.";
 
 export const metadata = pageMetadata({ title: 'Products & Projects', description, path: '/products' });
 
@@ -80,7 +81,11 @@ export default function ProductsPage() {
                   {project.category && <span className="text-sm text-faint">{project.category}</span>}
                 </div>
 
-                <h2 className="mt-5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{project.name}</h2>
+                <h2 className="mt-5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+                  <Link href={projectPath(project)} className="transition-colors hover:text-accent-hover">
+                    {project.name}
+                  </Link>
+                </h2>
                 {project.brand && <p className="mt-1 text-sm text-faint">{project.brand}</p>}
 
                 <p className="mt-5 leading-relaxed text-muted">{project.description}</p>
@@ -92,6 +97,8 @@ export default function ProductsPage() {
                     {project.stack.length ? project.stack.join(' · ') : 'Not yet listed'}
                   </dd>
                 </dl>
+
+                <StoreLinks links={project.links} name={project.name} className="mt-6" />
 
                 <div className="mt-8">
                   {project.href ? (
