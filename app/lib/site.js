@@ -1,4 +1,4 @@
-import { faGithub, faInstagram, faLinkedinIn } from '@fortawesome/free-brands-svg-icons';
+import { faGithub, faInstagram, faLinkedinIn, faYoutube } from '@fortawesome/free-brands-svg-icons';
 
 /*
  * Single source of truth for Cogniheim's public identity. Every page, the
@@ -76,6 +76,7 @@ export const CONTACT = {
 export const SOCIAL_LINKS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/cogniheim', icon: faLinkedinIn },
   { label: 'Instagram', href: 'https://www.instagram.com/cogniheim', icon: faInstagram },
+  { label: 'YouTube', href: 'https://www.youtube.com/@cogniheim-com', icon: faYoutube },
   { label: 'GitHub', href: 'https://github.com/sameerthedeveloper', icon: faGithub },
 ];
 
