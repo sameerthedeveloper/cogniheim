@@ -21,7 +21,6 @@ import {
   BRAND,
   CONTACT,
   FOOTER_LINKS,
-  FOUNDER,
   FOUNDER_NODE,
   ORGANIZATION_NODE,
   faqNode,
@@ -237,7 +236,7 @@ export const ABOUT = {
   title: "The person who understands your problem is the one writing the code.",
 
   paragraphs: [
-    "Cogniheim is an early-stage, bootstrapped software venture in Chennai, India, started by Mohamed Sameer S. He has shipped a client site, CinemaFocus, and Cogniheim's own Record Lab, ClearBiz and Safar, and is building CloudBase.",
+    "Cogniheim is an early-stage, bootstrapped software venture in Chennai, India, that has shipped a client site, CinemaFocus, and its own Record Lab, ClearBiz and Safar, and is building CloudBase.",
 
     "That is the whole model: fewer layers between the problem and the code.",
 
@@ -256,6 +255,9 @@ export const ABOUT = {
 /* HOME PAGE                                                                  */
 /* -------------------------------------------------------------------------- */
 
+// Founder is named only in JSON-LD (FOUNDER_NODE), so the founder FAQ is left off this page.
+const HOME_FAQ = FAQ_ITEMS.filter((item) => item.question !== 'Who founded Cogniheim?');
+
 export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
@@ -265,7 +267,7 @@ export default function Home() {
       WEBSITE_NODE,
       HOME_PAGE_NODE,
       ...WORK.map(projectNode),
-      faqNode(FAQ_ITEMS),
+      faqNode(HOME_FAQ),
     ],
   };
 
@@ -359,11 +361,7 @@ export default function Home() {
               </div>
 
               <p className="mt-10 text-sm text-muted">
-                Founded by{" "}
-                <Link href="/about" className="font-medium text-ink underline decoration-accent/50 underline-offset-4 hover:decoration-accent">
-                  {FOUNDER.name}
-                </Link>
-                {", "}Chennai.{" "}
+                Based in Chennai.{" "}
                 <a href={`mailto:${CONTACT.email}`} className="underline decoration-accent/50 underline-offset-4 hover:decoration-accent">
                   {CONTACT.email}
                 </a>
@@ -753,28 +751,13 @@ export default function Home() {
               </Button>
             </div>
 
-            {/* Founder card (21st.dev profile-card pattern). Everything on it
-                is verifiable: the name, place, links, and the project counts
-                are read straight from WORK. */}
+            {/* Studio card. The founder is named only in the JSON-LD
+                (FOUNDER_NODE) for search engines, not on the visible page. */}
             <Spotlight className="rounded-3xl">
               <div className="reveal rounded-3xl border border-line bg-surface p-6 sm:p-8">
-                <div className="flex items-center gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="grid size-16 shrink-0 place-items-center rounded-full bg-noir font-display text-xl font-semibold text-white ring-4 ring-surface-2"
-                  >
-                    MS
-                  </span>
-                  <div>
-                    <p className="font-display text-2xl font-semibold tracking-tight text-ink">{FOUNDER.name}</p>
-                    <p className="text-muted">
-                      {FOUNDER.role}, {BRAND.name}
-                    </p>
-                  </div>
-                </div>
-
+                <p className="font-display text-2xl font-semibold tracking-tight text-ink">{BRAND.name}</p>
                 <p className="mt-6 leading-relaxed text-muted">
-                  Software developer. Designs, builds and ships each project himself, from the first conversation to launch.
+                  Each project is designed, built and shipped in-house, from the first conversation to launch.
                 </p>
 
                 <dl className="mt-8 grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-surface-3">
@@ -802,18 +785,6 @@ export default function Home() {
                 </ul>
 
                 <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-accent-hover">
-                  <li>
-                    <a
-                      href={FOUNDER.href}
-                      target="_blank"
-                      rel="noopener"
-                      className="inline-flex items-center gap-1 underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
-                    >
-                      Personal site
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </li>
                   {SOCIAL_LINKS.map(({ label, href }) => (
                     <li key={label}>
                       <a
@@ -850,7 +821,7 @@ export default function Home() {
             <Faq3
               eyebrow="Questions"
               heading="Straight answers."
-              items={FAQ_ITEMS}
+              items={HOME_FAQ}
               support={{
                 text: "Something we missed?",
                 label: CONTACT.email,
