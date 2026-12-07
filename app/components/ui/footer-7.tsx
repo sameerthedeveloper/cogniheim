@@ -26,7 +26,6 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 // page runs straight from the form into it with no seam.
 export function Footer({
   description,
-  founder,
   location,
   email,
   nav,
@@ -35,7 +34,6 @@ export function Footer({
   className,
 }: {
   description: string;
-  founder: FooterLink;
   location: string;
   email: string;
   nav: readonly FooterLink[];
@@ -53,16 +51,7 @@ export function Footer({
               <img src="/logo.webp" alt="Cogniheim" width={136} height={40} className="h-10 w-auto object-contain" />
             </Link>
             <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-white/60">{description}</p>
-            <p className="mt-4 text-sm text-white/50">
-              Founder:{' '}
-              <Link
-                href={founder.href}
-                className="text-white/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-accent"
-              >
-                {founder.label}
-              </Link>
-            </p>
-            <p className="mt-1 text-sm text-white/50">{location}</p>
+            <p className="mt-4 text-sm text-white/50">{location}</p>
           </div>
 
           <Column title="Navigate">
