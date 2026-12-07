@@ -6,11 +6,9 @@ import { Button } from '../components/ui/button';
 import {
   BRAND,
   CONTACT,
-  FOUNDER,
   FOUNDER_NODE,
   ORGANIZATION_NODE,
   SITE_URL,
-  SOCIAL_LINKS,
   WEBSITE_NODE,
   breadcrumbNode,
   pageMetadata,
@@ -19,7 +17,7 @@ import {
 const description =
   'Cogniheim is an early-stage, founder-led software venture in Chennai, India, started by Mohamed Sameer S to build practical, reliable web products and SaaS.';
 
-export const metadata = pageMetadata({ title: 'About Cogniheim and its founder', description, path: '/about' });
+export const metadata = pageMetadata({ title: 'About Cogniheim', description, path: '/about' });
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -42,7 +40,6 @@ const structuredData = {
 
 const FACTS = [
   ['Name', BRAND.name],
-  ['Founder', FOUNDER.name],
   ['Location', BRAND.location],
   ['Stage', BRAND.stage],
   ['Legal status', 'Not yet formally registered as a company'],
@@ -57,8 +54,6 @@ const FOCUS = [
   ['Business software', 'Practical tools that replace scattered spreadsheets and manual workflows.'],
   ['AI-powered features', 'Useful, grounded AI capabilities inside products — only where they solve a real problem.'],
 ];
-
-const github = SOCIAL_LINKS.find((l) => l.label === 'GitHub');
 
 export default function AboutPage() {
   return (
@@ -100,47 +95,6 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="founder-heading" className="px-5 py-24 sm:px-8">
-        <div className="mx-auto grid max-w-wide gap-10 lg:grid-cols-[0.75fr_1.5fr] lg:gap-20">
-          <h2 id="founder-heading" className="text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
-            Founder
-          </h2>
-          <div className="max-w-2xl">
-            <p className="text-2xl font-semibold tracking-tight text-ink">{FOUNDER.name}</p>
-            <p className="mt-1 text-muted">
-              {FOUNDER.role}, Cogniheim · {FOUNDER.location}
-            </p>
-            <p className="mt-6 text-lg leading-relaxed text-muted">{FOUNDER.bio}</p>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-accent-hover">
-              <li>
-                <a
-                  href={FOUNDER.href}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex items-center gap-1 underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
-                >
-                  Personal website
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={github.href}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex items-center gap-1 underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
-                >
-                  GitHub
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
       </section>
 
       <section aria-labelledby="stage-heading" className="bg-surface-2 px-5 py-24 sm:px-8">

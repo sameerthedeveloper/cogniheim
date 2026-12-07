@@ -4,7 +4,6 @@ import ContactForm from '../components/ContactForm';
 import {
   BRAND,
   CONTACT,
-  FOUNDER,
   FOUNDER_NODE,
   ORGANIZATION_NODE,
   SITE_URL,
@@ -39,7 +38,6 @@ const structuredData = {
 
 const DETAILS = [
   ['Business', BRAND.name],
-  ['Founder', FOUNDER.name],
   ['Location', BRAND.location],
   ['Website', SITE_URL.replace('https://', ''), SITE_URL],
   ['Email', CONTACT.email, `mailto:${CONTACT.email}`],
